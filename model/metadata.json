@@ -1,0 +1,112 @@
+{
+  "terpilih_berdasarkan_validasi": "LightGBM",
+  "aturan_pemilihan": "MAE rata-rata validasi Agustus dan September terendah; data Oktober tidak dipakai",
+  "fitur": [
+    "produk_idx",
+    "hari_ke",
+    "akhir_pekan",
+    "libur_nasional",
+    "jeda_hari",
+    "lag1",
+    "lag7",
+    "rata7",
+    "rata_hari_sama4",
+    "rata28",
+    "maks7",
+    "persen_nol28"
+  ],
+  "pengaturan": {
+    "LightGBM": {
+      "jenis": "LightGBM",
+      "param": {
+        "objective": "regression_l1",
+        "num_leaves": 8,
+        "min_child_samples": 20,
+        "n_estimators": 100,
+        "learning_rate": 0.03
+      },
+      "mode_target": "langsung",
+      "batas_kuantil": null,
+      "jumlah_seed": 1
+    },
+    "MLP": {
+      "jenis": "MLP",
+      "param": {
+        "hidden": [
+          8
+        ],
+        "alpha": 10.0
+      },
+      "mode_target": "koreksi",
+      "batas_kuantil": 0.98,
+      "jumlah_seed": 5
+    }
+  },
+  "mae_validasi": {
+    "LightGBM": 1.2772,
+    "MLP": 1.4815,
+    "Baseline B2": 1.3823
+  },
+  "uji_oktober": {
+    "B2 Rata-rata 7 hari buka": {
+      "Jenis": "Baseline",
+      "MAE validasi Agu–Sep": 1.3823,
+      "MAE gabungan": 1.5185,
+      "MAPE gabungan (%)": 63.4194,
+      "MAE Strudel": 2.6243,
+      "MAE Nugget": 0.4074,
+      "MAE Cake": 1.5238
+    },
+    "LightGBM": {
+      "Jenis": "Model ML",
+      "MAE validasi Agu–Sep": 1.2772,
+      "MAE gabungan": 1.5323,
+      "MAPE gabungan (%)": 69.5656,
+      "MAE Strudel": 2.7229,
+      "MAE Nugget": 0.3298,
+      "MAE Cake": 1.5444
+    },
+    "B4 Rata-rata 28 hari": {
+      "Jenis": "Baseline",
+      "MAE validasi Agu–Sep": null,
+      "MAE gabungan": 1.5887,
+      "MAPE gabungan (%)": 63.6925,
+      "MAE Strudel": 2.6837,
+      "MAE Nugget": 0.5923,
+      "MAE Cake": 1.4902
+    },
+    "MLP": {
+      "Jenis": "Model ML",
+      "MAE validasi Agu–Sep": 1.4815,
+      "MAE gabungan": 1.6413,
+      "MAPE gabungan (%)": 67.572,
+      "MAE Strudel": 3.052,
+      "MAE Nugget": 0.4568,
+      "MAE Cake": 1.4152
+    },
+    "B3 Rata-rata hari sama 4 minggu": {
+      "Jenis": "Baseline",
+      "MAE validasi Agu–Sep": null,
+      "MAE gabungan": 1.7357,
+      "MAPE gabungan (%)": 69.5245,
+      "MAE Strudel": 3.0705,
+      "MAE Nugget": 0.5886,
+      "MAE Cake": 1.5481
+    },
+    "B1 Hari sama minggu lalu": {
+      "Jenis": "Baseline",
+      "MAE validasi Agu–Sep": null,
+      "MAE gabungan": 1.8078,
+      "MAPE gabungan (%)": 80.8201,
+      "MAE Strudel": 3.1323,
+      "MAE Nugget": 0.3386,
+      "MAE Cake": 1.9524
+    }
+  },
+  "data_latih_deploy": "2026-06-09 s/d 2026-10-31",
+  "versi": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1"
+  }
+}
